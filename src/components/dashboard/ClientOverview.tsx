@@ -10,25 +10,25 @@ export default function ClientOverview() {
   const inactiveClients = getInactiveClients(90)
 
   return (
-    <Card title="Client Overview" actions={
+    <Card title="Overview Klien" actions={
       <Link to="/clients" className="text-sm text-primary-600 hover:text-primary-700">
-        View All
+        Lihat Semua
       </Link>
     }>
       <div className="space-y-4">
         {activeClients.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-gray-700 mb-2">🏆 Most Active</h4>
+            <h4 className="text-sm font-medium text-gray-700 mb-2">🏆 Paling Aktif</h4>
             <div className="space-y-2">
               {activeClients.map(client => (
                 <div key={client.id} className="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg">
                   <Link 
                     to={`/clients/${client.id}`}
-                    className="text-sm font-medium text-gray-900 hover:text-primary-600"
+                    className="text-sm font-medium text-gray-900 hover:text-primary-600 truncate flex-1 mr-2"
                   >
                     {client.name}
                   </Link>
-                  <span className="text-xs text-gray-500">{client.projectCount} projects</span>
+                  <span className="text-xs text-gray-500 whitespace-nowrap">{client.projectCount} proyek</span>
                 </div>
               ))}
             </div>
@@ -37,11 +37,11 @@ export default function ClientOverview() {
 
         {newClients.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-gray-700 mb-2">✨ New This Month</h4>
+            <h4 className="text-sm font-medium text-gray-700 mb-2">✨ Baru Bulan Ini</h4>
             <div className="space-y-2">
               {newClients.slice(0, 3).map(client => (
                 <div key={client.id} className="py-2 px-3 bg-green-50 rounded-lg">
-                  <span className="text-sm text-gray-900">{client.name}</span>
+                  <span className="text-sm text-gray-900 truncate block">{client.name}</span>
                 </div>
               ))}
             </div>
@@ -50,11 +50,11 @@ export default function ClientOverview() {
 
         {inactiveClients.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-gray-700 mb-2">💤 Inactive (90+ days)</h4>
+            <h4 className="text-sm font-medium text-gray-700 mb-2">💤 Tidak Aktif (90+ hari)</h4>
             <div className="space-y-2">
               {inactiveClients.slice(0, 3).map(client => (
                 <div key={client.id} className="py-2 px-3 bg-yellow-50 rounded-lg">
-                  <span className="text-sm text-gray-900">{client.name}</span>
+                  <span className="text-sm text-gray-900 truncate block">{client.name}</span>
                 </div>
               ))}
             </div>
@@ -62,7 +62,7 @@ export default function ClientOverview() {
         )}
 
         {activeClients.length === 0 && newClients.length === 0 && (
-          <p className="text-gray-500 text-center py-4">No clients yet</p>
+          <p className="text-gray-500 text-center py-4 text-sm">Belum ada klien</p>
         )}
       </div>
     </Card>

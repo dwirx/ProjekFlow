@@ -12,29 +12,29 @@ export default function MaintenanceSummary() {
   const nearestMaintenance = getNearestMaintenance()
 
   return (
-    <Card title="Maintenance Summary" actions={
+    <Card title="Ringkasan Maintenance" actions={
       <Link to="/maintenance" className="text-sm text-primary-600 hover:text-primary-700">
-        View All
+        Lihat Semua
       </Link>
     }>
       <div className="space-y-4">
         <div className="flex justify-between items-center py-3 border-b border-gray-100">
-          <span className="text-gray-600">Active Maintenance</span>
+          <span className="text-gray-600 text-sm md:text-base">Maintenance Aktif</span>
           <span className="text-xl font-bold text-gray-900">{activeMaintenance.length}</span>
         </div>
 
         {nearestMaintenance && (
           <div className="py-3 border-b border-gray-100">
-            <span className="text-gray-600 block mb-2">Next Scheduled</span>
+            <span className="text-gray-600 block mb-2 text-sm md:text-base">Jadwal Terdekat</span>
             <div className="p-3 bg-blue-50 rounded-lg">
-              <div className="flex justify-between items-start">
-                <div>
-                  <p className="font-medium text-gray-900">{nearestMaintenance.description}</p>
-                  <p className="text-sm text-gray-500">
-                    {getClient(nearestMaintenance.clientId)?.name || 'Unknown Client'}
+              <div className="flex flex-col sm:flex-row justify-between items-start gap-2">
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium text-gray-900 truncate">{nearestMaintenance.description}</p>
+                  <p className="text-sm text-gray-500 truncate">
+                    {getClient(nearestMaintenance.clientId)?.name || 'Klien Tidak Diketahui'}
                   </p>
                 </div>
-                <span className="text-sm font-medium text-blue-600">
+                <span className="text-sm font-medium text-blue-600 whitespace-nowrap">
                   {formatShortDate(nearestMaintenance.scheduleDate)}
                 </span>
               </div>
@@ -44,11 +44,11 @@ export default function MaintenanceSummary() {
 
         {activeMaintenance.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-gray-700 mb-2">Active Items</h4>
+            <h4 className="text-sm font-medium text-gray-700 mb-2">Item Aktif</h4>
             <div className="space-y-2">
               {activeMaintenance.slice(0, 3).map(m => (
-                <div key={m.id} className="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg">
-                  <span className="text-sm text-gray-900 truncate max-w-[200px]">{m.description}</span>
+                <div key={m.id} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 py-2 px-3 bg-gray-50 rounded-lg">
+                  <span className="text-sm text-gray-900 truncate">{m.description}</span>
                   <StatusBadge status={m.status} size="sm" />
                 </div>
               ))}
@@ -57,7 +57,7 @@ export default function MaintenanceSummary() {
         )}
 
         {activeMaintenance.length === 0 && (
-          <p className="text-gray-500 text-center py-4">No active maintenance</p>
+          <p className="text-gray-500 text-center py-4 text-sm">Tidak ada maintenance aktif</p>
         )}
       </div>
     </Card>

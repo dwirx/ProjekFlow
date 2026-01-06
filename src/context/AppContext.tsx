@@ -10,11 +10,30 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined)
 
-export function AppProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(appReducer, initialState, () => {
+// Validate and migrate state from storage
+function loadAndValidateState(): AppState {
+  try {
     const saved = storageService.load<AppState>('appState')
-    return saved || initialState
-  })
+    if (!saved) return initialState
+
+    // Validate that the state has the expected structure
+    if (!Array.isArray(saved.clients) || 
+        !Array.isArray(saved.projects) || 
+        !Array.isArray(saved.maintenance) || 
+        !Array.isArray(saved.activities)) {
+      console.warn('Invalid state structure, resetting to initial state')
+      return initialState
+    }
+
+    return saved
+  } catch (error) {
+    console.error('Error loading state:', error)
+    return initialState
+  }
+}
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(appReducer, initialState, loadAndValidateState)
 
   useEffect(() => {
     storageService.save('appState', state)

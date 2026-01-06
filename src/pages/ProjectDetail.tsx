@@ -22,16 +22,16 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500 mb-4">Project not found</p>
+        <p className="text-gray-500 mb-4">Proyek tidak ditemukan</p>
         <Link to="/projects">
-          <Button variant="secondary">Back to Projects</Button>
+          <Button variant="secondary">Kembali ke Proyek</Button>
         </Link>
       </div>
     )
   }
 
   const handleDelete = () => {
-    if (confirm('Are you sure you want to delete this project?')) {
+    if (confirm('Yakin ingin menghapus proyek ini?')) {
       deleteProject(project.id)
       navigate('/projects')
     }
@@ -49,44 +49,50 @@ export default function ProjectDetail() {
   const approaching = isApproachingDeadline(project)
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-start">
+    <div className="space-y-4 md:space-y-6">
+      {/* Header */}
+      <div className="flex flex-col gap-4">
         <div>
           <Link to="/projects" className="text-sm text-gray-500 hover:text-gray-700 mb-2 inline-block">
-            ← Back to Projects
+            ← Kembali ke Proyek
           </Link>
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-gray-900">{project.name}</h1>
-            {atRisk && <StatusBadge status="at_risk" />}
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <h1 className="text-xl md:text-2xl font-bold text-gray-900">{project.name}</h1>
+            {atRisk && <StatusBadge status="at_risk" size="sm" />}
             {approaching && !atRisk && (
-              <span className="text-xs px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full">Due Soon</span>
+              <span className="text-xs px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full">Segera</span>
             )}
-            <StatusBadge status={project.status} />
+            <StatusBadge status={project.status} size="sm" />
           </div>
           {client && (
-            <Link to={`/clients/${client.id}`} className="text-gray-600 hover:text-primary-600">
+            <Link to={`/clients/${client.id}`} className="text-gray-600 hover:text-primary-600 text-sm md:text-base">
               {client.name}
             </Link>
           )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           {project.status !== 'completed' && (
-            <Button onClick={handleMarkComplete}>Mark Complete</Button>
+            <Button onClick={handleMarkComplete} className="w-full sm:w-auto">
+              ✅ Tandai Selesai
+            </Button>
           )}
-          <Button variant="danger" onClick={handleDelete}>Delete</Button>
+          <Button variant="danger" onClick={handleDelete} className="w-full sm:w-auto">
+            🗑️ Hapus
+          </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card title="Project Details" className="lg:col-span-2">
-          <dl className="grid grid-cols-2 gap-4">
+      {/* Content */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+        <Card title="Detail Proyek" className="lg:col-span-2">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <dt className="text-sm text-gray-500">Price</dt>
-              <dd className="text-xl font-bold text-primary-600">{formatCurrency(project.price)}</dd>
+              <dt className="text-sm text-gray-500">Harga</dt>
+              <dd className="text-lg md:text-xl font-bold text-primary-600">{formatCurrency(project.price)}</dd>
             </div>
             <div>
               <dt className="text-sm text-gray-500">Deadline</dt>
-              <dd className={`text-lg font-medium ${atRisk ? 'text-red-600' : 'text-gray-900'}`}>
+              <dd className={`text-base md:text-lg font-medium ${atRisk ? 'text-red-600' : 'text-gray-900'}`}>
                 {formatDate(project.deadline)}
               </dd>
             </div>
@@ -95,13 +101,13 @@ export default function ProjectDetail() {
               <dd><StatusBadge status={project.status} /></dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500">Created</dt>
+              <dt className="text-sm text-gray-500">Dibuat</dt>
               <dd className="text-gray-900">{formatDate(project.createdAt)}</dd>
             </div>
           </dl>
           {project.notes && (
             <div className="mt-4 pt-4 border-t border-gray-100">
-              <dt className="text-sm text-gray-500 mb-1">Notes</dt>
+              <dt className="text-sm text-gray-500 mb-1">Catatan</dt>
               <dd className="text-gray-900">{project.notes}</dd>
             </div>
           )}
@@ -110,8 +116,8 @@ export default function ProjectDetail() {
         <Card title="Progress">
           <div className="space-y-4">
             <div className="text-center py-4">
-              <p className="text-4xl font-bold text-primary-600">{project.progress}%</p>
-              <p className="text-sm text-gray-500">Complete</p>
+              <p className="text-3xl md:text-4xl font-bold text-primary-600">{project.progress}%</p>
+              <p className="text-sm text-gray-500">Selesai</p>
             </div>
             <ProgressBar value={project.progress} size="lg" />
             

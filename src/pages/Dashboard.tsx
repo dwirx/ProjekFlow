@@ -46,19 +46,22 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
+      {/* Header */}
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <h1 className="text-xl md:text-2xl font-bold text-gray-900">Dashboard</h1>
       </div>
 
+      {/* Stat Cards */}
       <StatCards />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6">
+        <div className="xl:col-span-2 space-y-4 md:space-y-6">
           <ProjectStatusOverview />
           <DeadlineTracker />
         </div>
-        <div className="space-y-6">
+        <div className="space-y-4 md:space-y-6">
           <QuickActions
             onAddClient={() => setActiveModal('client')}
             onAddProject={() => setActiveModal('project')}
@@ -68,16 +71,18 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Bottom Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
         <ClientOverview />
         <MaintenanceSummary />
         <ActivityFeed />
       </div>
 
+      {/* Modals */}
       <Modal
         isOpen={activeModal === 'client'}
         onClose={() => setActiveModal(null)}
-        title="Add New Client"
+        title="Tambah Klien Baru"
       >
         <ClientForm
           onSubmit={handleAddClient}
@@ -88,7 +93,7 @@ export default function Dashboard() {
       <Modal
         isOpen={activeModal === 'project'}
         onClose={() => setActiveModal(null)}
-        title="Add New Project"
+        title="Tambah Proyek Baru"
       >
         <ProjectForm
           clients={clients}
@@ -100,7 +105,7 @@ export default function Dashboard() {
       <Modal
         isOpen={activeModal === 'maintenance'}
         onClose={() => setActiveModal(null)}
-        title="Add New Maintenance"
+        title="Tambah Maintenance Baru"
       >
         <MaintenanceForm
           clients={clients}

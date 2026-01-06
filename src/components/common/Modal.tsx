@@ -35,22 +35,28 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' }:
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="flex min-h-full items-center justify-center p-4">
+      <div className="flex min-h-full items-end sm:items-center justify-center p-0 sm:p-4">
         <div 
           className="fixed inset-0 bg-black/50 transition-opacity"
           onClick={onClose}
         />
-        <div className={`relative bg-white rounded-xl shadow-xl w-full ${sizeClasses[size]}`}>
-          <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div className={`
+          relative bg-white shadow-xl w-full ${sizeClasses[size]}
+          rounded-t-2xl sm:rounded-xl
+          max-h-[90vh] sm:max-h-[85vh] overflow-hidden flex flex-col
+        `}>
+          {/* Header */}
+          <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-100 flex-shrink-0">
             <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
             <button 
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
+              className="p-2 text-gray-400 hover:text-gray-600 transition-colors rounded-lg hover:bg-gray-100"
             >
               ✕
             </button>
           </div>
-          <div className="p-6">{children}</div>
+          {/* Content */}
+          <div className="p-4 sm:p-6 overflow-y-auto flex-1">{children}</div>
         </div>
       </div>
     </div>

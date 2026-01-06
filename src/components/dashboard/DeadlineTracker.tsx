@@ -45,19 +45,19 @@ export default function DeadlineTracker() {
   const renderItem = (item: DeadlineItem) => (
     <div 
       key={`${item.type}-${item.id}`}
-      className={`flex items-center justify-between py-2 px-3 rounded-lg ${
+      className={`flex flex-col sm:flex-row sm:items-center justify-between py-2 px-3 rounded-lg gap-1 sm:gap-3 ${
         item.isOverdue ? 'bg-red-50' : 'bg-gray-50'
       }`}
     >
-      <div className="flex items-center gap-3">
-        <span className={`text-sm font-medium ${item.isOverdue ? 'text-red-600' : 'text-gray-600'}`}>
+      <div className="flex items-center gap-2 sm:gap-3">
+        <span className={`text-xs sm:text-sm font-medium whitespace-nowrap ${item.isOverdue ? 'text-red-600' : 'text-gray-600'}`}>
           {formatShortDate(item.date)}
         </span>
         <span className="text-xs px-2 py-0.5 bg-gray-200 text-gray-600 rounded">
-          {item.type}
+          {item.type === 'Project' ? 'Proyek' : 'Maint'}
         </span>
       </div>
-      <span className="text-sm text-gray-900 truncate max-w-[200px]">{item.name}</span>
+      <span className="text-sm text-gray-900 truncate">{item.name}</span>
     </div>
   )
 
@@ -66,7 +66,7 @@ export default function DeadlineTracker() {
       <div className="space-y-4">
         {overdueItems.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-red-600 mb-2">⚠️ Overdue</h4>
+            <h4 className="text-sm font-medium text-red-600 mb-2">⚠️ Terlambat</h4>
             <div className="space-y-2">
               {overdueItems.slice(0, 3).map(renderItem)}
             </div>
@@ -75,7 +75,7 @@ export default function DeadlineTracker() {
 
         {todayItems.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-gray-700 mb-2">📅 Due Today</h4>
+            <h4 className="text-sm font-medium text-gray-700 mb-2">📅 Hari Ini</h4>
             <div className="space-y-2">
               {todayItems.map(renderItem)}
             </div>
@@ -84,7 +84,7 @@ export default function DeadlineTracker() {
 
         {weekItems.length > 0 && (
           <div>
-            <h4 className="text-sm font-medium text-gray-700 mb-2">📆 This Week</h4>
+            <h4 className="text-sm font-medium text-gray-700 mb-2">📆 Minggu Ini</h4>
             <div className="space-y-2">
               {weekItems.slice(0, 5).map(renderItem)}
             </div>
@@ -92,7 +92,7 @@ export default function DeadlineTracker() {
         )}
 
         {deadlineItems.length === 0 && (
-          <p className="text-gray-500 text-center py-4">No upcoming deadlines</p>
+          <p className="text-gray-500 text-center py-4">Tidak ada deadline mendatang</p>
         )}
       </div>
     </Card>

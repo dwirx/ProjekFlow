@@ -3,6 +3,12 @@ import { MaintenanceStatus } from '../types'
 import { validateMaintenance } from '../utils/validators'
 import { isPastDate } from '../utils/dateHelpers'
 
+// Helper to ensure we have a Date object
+function ensureDate(date: Date | string | number): Date {
+  if (date instanceof Date) return date
+  return new Date(date)
+}
+
 export function createMaintenanceService(maintenance: Maintenance[]) {
   return {
     getAll(): Maintenance[] {
@@ -25,7 +31,7 @@ export function createMaintenanceService(maintenance: Maintenance[]) {
         clientId: data.clientId,
         description: data.description.trim(),
         status: data.status,
-        scheduleDate: data.scheduleDate,
+        scheduleDate: ensureDate(data.scheduleDate),
         notes: data.notes?.trim(),
         createdAt: now,
         updatedAt: now,
@@ -42,6 +48,7 @@ export function createMaintenanceService(maintenance: Maintenance[]) {
         ...existing,
         ...data,
         description: data.description?.trim() ?? existing.description,
+        scheduleDate: data.scheduleDate ? ensureDate(data.scheduleDate) : existing.scheduleDate,
         updatedAt: new Date(),
       }
     },
@@ -71,11 +78,15 @@ export function createMaintenanceService(maintenance: Maintenance[]) {
 
       const upcoming = maintenance
         .filter(m => {
-          const scheduleDate = new Date(m.scheduleDate)
+          const scheduleDate = ensureDate(m.scheduleDate)
           scheduleDate.setHours(0, 0, 0, 0)
           return scheduleDate >= today && m.status !== MaintenanceStatus.Closed
         })
-        .sort((a, b) => a.scheduleDate.getTime() - b.scheduleDate.getTime())
+        .sort((a, b) => {
+          const dateA = ensureDate(a.scheduleDate)
+          const dateB = ensureDate(b.scheduleDate)
+          return dateA.getTime() - dateB.getTime()
+        })
 
       return upcoming[0]
     },
@@ -86,11 +97,15 @@ export function createMaintenanceService(maintenance: Maintenance[]) {
 
       return maintenance
         .filter(m => {
-          const scheduleDate = new Date(m.scheduleDate)
+          const scheduleDate = ensureDate(m.scheduleDate)
           scheduleDate.setHours(0, 0, 0, 0)
           return scheduleDate >= today && m.status !== MaintenanceStatus.Closed
         })
-        .sort((a, b) => a.scheduleDate.getTime() - b.scheduleDate.getTime())
+        .sort((a, b) => {
+          const dateA = ensureDate(a.scheduleDate)
+          const dateB = ensureDate(b.scheduleDate)
+          return dateA.getTime() - dateB.getTime()
+        })
     },
 
     sortActiveFirst(maintenanceList: Maintenance[]): Maintenance[] {

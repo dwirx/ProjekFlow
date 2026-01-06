@@ -1,6 +1,12 @@
 import type { Activity } from '../types'
 import { ActivityAction, EntityType } from '../types'
 
+// Helper to ensure we have a Date object
+function ensureDate(date: Date | string | number): Date {
+  if (date instanceof Date) return date
+  return new Date(date)
+}
+
 export function createActivityService(activities: Activity[]) {
   return {
     getAll(): Activity[] {
@@ -9,7 +15,11 @@ export function createActivityService(activities: Activity[]) {
 
     getRecent(limit: number): Activity[] {
       return [...activities]
-        .sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime())
+        .sort((a, b) => {
+          const dateA = ensureDate(a.timestamp)
+          const dateB = ensureDate(b.timestamp)
+          return dateB.getTime() - dateA.getTime()
+        })
         .slice(0, limit)
     },
 

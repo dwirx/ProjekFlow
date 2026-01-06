@@ -12,8 +12,8 @@ const actionIcons: Record<ActivityAction, string> = {
 }
 
 const entityLabels: Record<EntityType, string> = {
-  [EntityType.Client]: 'Client',
-  [EntityType.Project]: 'Project',
+  [EntityType.Client]: 'Klien',
+  [EntityType.Project]: 'Proyek',
   [EntityType.Maintenance]: 'Maintenance',
 }
 
@@ -25,29 +25,29 @@ export default function ActivityFeed() {
     const entity = entityLabels[entityType]
     switch (action) {
       case ActivityAction.Created:
-        return `${entity} "${entityName}" was created`
+        return `${entity} "${entityName}" dibuat`
       case ActivityAction.Updated:
-        return `${entity} "${entityName}" was updated`
+        return `${entity} "${entityName}" diperbarui`
       case ActivityAction.Deleted:
-        return `${entity} "${entityName}" was deleted`
+        return `${entity} "${entityName}" dihapus`
       case ActivityAction.StatusChanged:
-        return `${entity} "${entityName}" status changed`
+        return `Status ${entity} "${entityName}" berubah`
       case ActivityAction.Completed:
-        return `${entity} "${entityName}" was completed`
+        return `${entity} "${entityName}" selesai`
       default:
-        return `${entity} "${entityName}" was modified`
+        return `${entity} "${entityName}" dimodifikasi`
     }
   }
 
   return (
-    <Card title="Recent Activity">
+    <Card title="Aktivitas Terbaru">
       {recentActivities.length > 0 ? (
         <div className="space-y-3">
           {recentActivities.map(activity => (
             <div key={activity.id} className="flex items-start gap-3 py-2">
-              <span className="text-lg">{actionIcons[activity.action]}</span>
+              <span className="text-lg flex-shrink-0">{actionIcons[activity.action]}</span>
               <div className="flex-1 min-w-0">
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-gray-900 break-words">
                   {getActivityMessage(activity.action, activity.entityType, activity.entityName)}
                 </p>
                 <p className="text-xs text-gray-500">
@@ -58,7 +58,7 @@ export default function ActivityFeed() {
           ))}
         </div>
       ) : (
-        <p className="text-gray-500 text-center py-4">No recent activity</p>
+        <p className="text-gray-500 text-center py-4 text-sm">Belum ada aktivitas</p>
       )}
     </Card>
   )

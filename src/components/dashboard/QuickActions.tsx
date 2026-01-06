@@ -13,40 +13,44 @@ export default function QuickActions({
   onAddMaintenance 
 }: QuickActionsProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-      <h3 className="font-semibold text-gray-800 mb-4">Quick Actions</h3>
-      <div className="grid grid-cols-2 gap-3">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 md:p-6">
+      <h3 className="font-semibold text-gray-800 mb-4">Aksi Cepat</h3>
+      <div className="grid grid-cols-2 gap-2 md:gap-3">
         <Button 
           variant="primary" 
           icon="➕" 
           onClick={onAddProject}
-          className="justify-start"
+          className="justify-center text-xs md:text-sm"
+          size="sm"
         >
-          New Project
+          Proyek Baru
         </Button>
         <Button 
           variant="secondary" 
           icon="👤" 
           onClick={onAddClient}
-          className="justify-start"
+          className="justify-center text-xs md:text-sm"
+          size="sm"
         >
-          Add Client
+          Tambah Klien
         </Button>
         <Button 
           variant="secondary" 
           icon="🔧" 
           onClick={onAddMaintenance}
-          className="justify-start"
+          className="justify-center text-xs md:text-sm"
+          size="sm"
         >
-          Add Maintenance
+          Maintenance
         </Button>
-        <Link to="/projects">
+        <Link to="/projects" className="contents">
           <Button 
             variant="ghost" 
             icon="📋"
-            className="w-full justify-start"
+            className="justify-center text-xs md:text-sm"
+            size="sm"
           >
-            View Projects
+            Lihat Proyek
           </Button>
         </Link>
       </div>

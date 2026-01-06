@@ -7,24 +7,24 @@ export default function StatCards() {
   const dashboardStats = stats.getDashboardStats()
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
       <StatCard 
-        label="Total Clients" 
+        label="Total Klien" 
         value={dashboardStats.totalClients}
         icon="👥"
       />
       <StatCard 
-        label="Total Projects" 
+        label="Total Proyek" 
         value={dashboardStats.totalProjects}
         icon="📁"
       />
       <StatCard 
-        label="Active Projects" 
+        label="Proyek Aktif" 
         value={dashboardStats.activeProjects}
         icon="🚀"
       />
       <StatCard 
-        label="Completed" 
+        label="Selesai" 
         value={dashboardStats.completedProjects}
         icon="✅"
       />
@@ -34,17 +34,17 @@ export default function StatCards() {
         icon="💰"
       />
       <StatCard 
-        label="Monthly Revenue" 
+        label="Revenue Bulan Ini" 
         value={formatCurrency(dashboardStats.monthlyRevenue)}
         icon="📈"
       />
       <StatCard 
-        label="Active Maintenance" 
+        label="Maintenance Aktif" 
         value={dashboardStats.activeMaintenance}
         icon="🔧"
       />
       <StatCard 
-        label="Overdue Projects" 
+        label="Proyek Terlambat" 
         value={dashboardStats.overdueProjects}
         icon="⚠️"
       />

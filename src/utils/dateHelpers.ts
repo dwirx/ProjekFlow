@@ -1,43 +1,54 @@
+// Helper to ensure we have a Date object
+function ensureDate(date: Date | string | number): Date {
+  if (date instanceof Date) return date
+  return new Date(date)
+}
+
 // Date helper functions
 
-export function isToday(date: Date): boolean {
+export function isToday(date: Date | string): boolean {
+  const d = ensureDate(date)
   const today = new Date()
   return (
-    date.getDate() === today.getDate() &&
-    date.getMonth() === today.getMonth() &&
-    date.getFullYear() === today.getFullYear()
+    d.getDate() === today.getDate() &&
+    d.getMonth() === today.getMonth() &&
+    d.getFullYear() === today.getFullYear()
   )
 }
 
-export function isPastDate(date: Date): boolean {
+export function isPastDate(date: Date | string): boolean {
+  const d = ensureDate(date)
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-  const compareDate = new Date(date)
+  const compareDate = new Date(d)
   compareDate.setHours(0, 0, 0, 0)
   return compareDate < today
 }
 
-export function isWithinDays(date: Date, days: number): boolean {
+export function isWithinDays(date: Date | string, days: number): boolean {
+  const d = ensureDate(date)
   const today = new Date()
   today.setHours(0, 0, 0, 0)
   const futureDate = new Date(today)
   futureDate.setDate(futureDate.getDate() + days)
   
-  const compareDate = new Date(date)
+  const compareDate = new Date(d)
   compareDate.setHours(0, 0, 0, 0)
   
   return compareDate >= today && compareDate <= futureDate
 }
 
-export function isCurrentMonth(date: Date): boolean {
+export function isCurrentMonth(date: Date | string): boolean {
+  const d = ensureDate(date)
   const today = new Date()
   return (
-    date.getMonth() === today.getMonth() &&
-    date.getFullYear() === today.getFullYear()
+    d.getMonth() === today.getMonth() &&
+    d.getFullYear() === today.getFullYear()
   )
 }
 
-export function isCurrentWeek(date: Date): boolean {
+export function isCurrentWeek(date: Date | string): boolean {
+  const d = ensureDate(date)
   const today = new Date()
   const startOfWeek = new Date(today)
   startOfWeek.setDate(today.getDate() - today.getDay())
@@ -47,13 +58,14 @@ export function isCurrentWeek(date: Date): boolean {
   endOfWeek.setDate(startOfWeek.getDate() + 6)
   endOfWeek.setHours(23, 59, 59, 999)
   
-  return date >= startOfWeek && date <= endOfWeek
+  return d >= startOfWeek && d <= endOfWeek
 }
 
-export function daysAgo(date: Date): number {
+export function daysAgo(date: Date | string): number {
+  const d = ensureDate(date)
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-  const compareDate = new Date(date)
+  const compareDate = new Date(d)
   compareDate.setHours(0, 0, 0, 0)
   
   const diffTime = today.getTime() - compareDate.getTime()
